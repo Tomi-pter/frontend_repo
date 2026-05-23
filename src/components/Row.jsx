@@ -1,52 +1,68 @@
-import movieTrailer from 'movie-trailer'
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import YouTube from 'react-youtube'
-import "../styles/Row.css"
+import movieTrailer from "movie-trailer";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import YouTube from "react-youtube";
+import skeletonLoader from "../assets/skeleton_loader.gif";
+import "../styles/Row.css";
 
-const Row = ({movies, title, isLarge}) => {
+const Row = ({ movies, title, isLarge, loading }) => {
   const [movie, setMovie] = useState({
     movie_id: "",
     title: "",
     release_date: "",
     backdrop_poster: "",
-    overview: ""
-  })
-  const [trailerUrl, setTrailerUrl] = useState("")
-  const [showModal, setShowModal] = useState(false)
+    overview: "",
+  });
+  const [trailerUrl, setTrailerUrl] = useState("");
+  const [showModal, setShowModal] = useState(false);
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const handlePlayClick = (event) => {
-    event.preventDefault()
+    event.preventDefault();
 
     if (trailerUrl) {
-      setTrailerUrl("")
+      setTrailerUrl("");
     } else {
-      movieTrailer(movie.title || "").then((url) => {
-        console.log(url, movie.title)
-        const urlParams = new URLSearchParams(new URL(url).search)
-        setTrailerUrl(urlParams.get("v"))
-      }).catch((error) => console.log(error))
+      movieTrailer(movie.title || "")
+        .then((url) => {
+          console.log(url, movie.title);
+          const urlParams = new URLSearchParams(new URL(url).search);
+          setTrailerUrl(urlParams.get("v"));
+        })
+        .catch((error) => console.log(error));
     }
-  }
+  };
 
   const handleViewClick = (event) => {
-    event.preventDefault()
-    navigate(`/movie/${movie.movie_id}`, {state: {movie}})
-  }
+    event.preventDefault();
+    navigate(`/movie/${movie.movie_id}`, { state: { movie } });
+  };
 
   const handleMovieClick = (event, movie) => {
     event.preventDefault();
-    setMovie(movie)
+    setMovie(movie);
 
-    if(trailerUrl){
-      setTrailerUrl("")
+    if (trailerUrl) {
+      setTrailerUrl("");
     }
-    setShowModal(!showModal)
+    setShowModal(!showModal);
+  };
+
+  if (loading) {
+    return (
+      <div className="row row_loading">
+        <h2>{title}</h2>
+        <div className="row_posters">
+          <img className={`row_skeleton`} src={skeletonLoader} alt="loading" />
+          <img className={`row_skeleton`} src={skeletonLoader} alt="loading" />
+          <img className={`row_skeleton`} src={skeletonLoader} alt="loading" />
+        </div>
+      </div>
+    );
   }
 
- return (
+  return (
     <div className="row">
       <h2>{title}</h2>
       <div className="row_posters">
@@ -94,6 +110,6 @@ const Row = ({movies, title, isLarge}) => {
       )}
     </div>
   );
-}
+};
 
-export default Row
+export default Row;

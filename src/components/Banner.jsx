@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { movieApi } from "../constants/axios";
 import { movieRequests } from "../constants/requests";
 import movieTrailer from "movie-trailer";
+import skeletonLoader from "../assets/skeleton_loader.gif";
 import "../styles/Banner.css";
 import YouTube from "react-youtube";
 
@@ -13,7 +14,7 @@ const opts = {
   },
 };
 
-const Banner = ({ selectedMovie }) => {
+const Banner = ({ selectedMovie, loading }) => {
   const [movie, setMovie] = useState({
     title: "",
     release_date: "",
@@ -21,6 +22,7 @@ const Banner = ({ selectedMovie }) => {
     overview: "",
   });
   const [trailerUrl, setTrailerUrl] = useState("");
+  const [bannerLoading, setBannerLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -33,11 +35,16 @@ const Banner = ({ selectedMovie }) => {
         );
       } catch (error) {
         console.log(error);
+      } finally {
+        setBannerLoading(false);
       }
     };
 
     if (!selectedMovie) {
+      setBannerLoading(true);
       fetchData();
+    } else {
+      setBannerLoading(false);
     }
   }, [selectedMovie]);
 
@@ -60,6 +67,18 @@ const Banner = ({ selectedMovie }) => {
         .catch((error) => console.log(error));
     }
   };
+
+  if (loading || bannerLoading) {
+    return (
+      <div className="banner banner_skeleton">
+        <img
+          src={skeletonLoader}
+          alt="loading banner"
+          className="banner_skeleton_img"
+        />
+      </div>
+    );
+  }
 
   return (
     <div>

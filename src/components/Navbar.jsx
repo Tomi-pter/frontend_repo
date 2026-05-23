@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
 import { useAppStatContext } from "../hooks/useAppStateContext";
 import { useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
@@ -35,13 +36,23 @@ const Navbar = () => {
     navigate("/login");
   };
 
+  const theme = appState.theme || "dark";
+  const isLight = theme === "light";
+
   return (
-    <div className={`nav ${show && "nav_black"}`}>
+    <div className={`nav ${show ? "nav_black" : ""}`}>
       <img
         className="nav_logo"
         alt="Netflix Logo"
         src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png"
       />
+      <button
+        className="theme-toggle"
+        onClick={() => dispatch({ type: "ToggleTheme" })}
+        aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+      >
+        {isLight ? <FiMoon /> : <FiSun />}
+      </button>
       <img
         className="nav_avatar"
         onClick={(event) => handleAvatarClick(event)}
