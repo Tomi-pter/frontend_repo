@@ -1,39 +1,39 @@
-import React, { useEffect, useState } from 'react'
-import { useAppStatContext } from '../hooks/useAppStateContext'
-import { useNavigate } from 'react-router-dom'
-import '../styles/Navbar.css'
+import React, { useEffect, useState } from "react";
+import { useAppStatContext } from "../hooks/useAppStateContext";
+import { useNavigate } from "react-router-dom";
+import "../styles/Navbar.css";
 
 const Navbar = () => {
-  const { user, dispatch } = useAppStatContext()
-  const navigate = useNavigate()
+  const { user, dispatch } = useAppStatContext();
+  const navigate = useNavigate();
 
-  const [showDropDown, setShowDropDown] = useState(false)
-  const [show, setShow] = useState(false)
+  const [showDropDown, setShowDropDown] = useState(false);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
     window.addEventListener("scroll", () => {
       if (window.scrollY > 100) {
-        setShow(true)
+        setShow(true);
       } else {
-        setShow(false)
+        setShow(false);
       }
-    })
+    });
 
-    return window.removeEventListener("scroll", null)
-  }, [])
+    return window.removeEventListener("scroll", null);
+  }, []);
 
   const handleAvatarClick = (event) => {
-    event.preventDefault()
-    setShowDropDown(!showDropDown)
-  }
+    event.preventDefault();
+    setShowDropDown(!showDropDown);
+  };
 
   const handleLogout = (event) => {
-    event.preventDefault()
+    event.preventDefault();
     dispatch({
-      type: "Logout"
-    })
-    navigate('/login')
-  }
+      type: "Logout",
+    });
+    navigate("/login");
+  };
 
   return (
     <div className={`nav ${show && "nav_black"}`}>
@@ -50,12 +50,12 @@ const Navbar = () => {
       />
       {showDropDown && (
         <div className="dropdown">
-          <span>{user.username}</span>
+          <span>{user?.username}</span>
           <span onClick={(event) => handleLogout(event)}>Logout</span>
         </div>
       )}
     </div>
   );
-}
+};
 
-export default Navbar
+export default Navbar;
