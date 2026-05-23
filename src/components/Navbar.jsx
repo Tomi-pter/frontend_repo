@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
 
 const Navbar = () => {
-  const { user, dispatch } = useAppStatContext();
+  const { appState, dispatch } = useAppStatContext();
   const navigate = useNavigate();
 
   const [showDropDown, setShowDropDown] = useState(false);
@@ -50,7 +50,7 @@ const Navbar = () => {
       />
       {showDropDown && (
         <div className="dropdown">
-          <span>{user?.username}</span>
+          <span>{appState?.user.username}</span>
           <span onClick={(event) => handleLogout(event)}>Logout</span>
         </div>
       )}
