@@ -5,7 +5,6 @@
   padding: 20px;
   height: 80px;
   z-index: 1;
-
   transition-timing-function: ease-in-out;
   transition: all 0.3s;
 }
@@ -52,4 +51,20 @@
 .dropdown span:nth-child(2):hover {
   background-color: red;
   height: 20px;
+}
+
+.categories_button {
+  position: fixed;
+  right: 100px;
+  background-color: rgb(255, 0, 0, 0.5);
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.categories_button div {
+  position: absolute;
+  top: 0;
 }
