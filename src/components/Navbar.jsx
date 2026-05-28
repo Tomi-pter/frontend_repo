@@ -16,10 +16,10 @@ const Navbar = ({ categories }) => {
   const [show, setShow] = useState(false);
 
   const [movieToAdd, setMovieToAdd] = useState({
-    title: "tomiP",
+    title: "tomiPeter",
     release_date: "2022-07-26T22:00:00.000Z",
     type: "Romance",
-    author: "tomi",
+    author: "tomiProducer",
     poster:
       "https://image.tmdb.org/t/p/original//r7XifzvtezNt31ypvsmb6Oqxw49.jpg",
     backdrop_poster:

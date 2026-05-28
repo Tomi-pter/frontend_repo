@@ -4,6 +4,7 @@ import { movieRequests } from "../constants/requests";
 import movieTrailer from "movie-trailer";
 import "../styles/Banner.css";
 import YouTube from "react-youtube";
+import useFetch from "../hooks/useFetch";
 
 const opts = {
   height: "400",
@@ -21,25 +22,22 @@ const Banner = ({ selectedMovie }) => {
     overview: "",
   });
   const [trailerUrl, setTrailerUrl] = useState("");
+  const endpoint = movieRequests.fetchNetflixOriginals;
+  const { data: fetchedData, loading, error } = useFetch(endpoint);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const request = await movieApi.get(movieRequests.fetchNetflixOriginals);
-        setMovie(
-          request.data.movies[
-            Math.floor(Math.random() * request.data.movies.length)
-          ],
-        );
-      } catch (error) {
-        console.log(error);
-      }
-    };
-
-    if (!selectedMovie) {
-      fetchData();
+    if (
+      !selectedMovie &&
+      fetchedData?.movies &&
+      fetchedData.movies.length > 0
+    ) {
+      const randomMovie =
+        fetchedData.movies[
+          Math.floor(Math.random() * fetchedData.movies.length)
+        ];
+      setMovie(randomMovie);
     }
-  }, [selectedMovie]);
+  }, [fetchedData, selectedMovie]);
 
   const truncate = (str, limit) => {
     return str?.length > limit ? str.substr(0, limit - 1) + "..." : str;
@@ -60,6 +58,14 @@ const Banner = ({ selectedMovie }) => {
         .catch((error) => console.log(error));
     }
   };
+
+  if (loading) {
+    return <div className="banner">Loading...</div>;
+  }
+
+  if (error) {
+    return <div className="banner">Error: {error}</div>;
+  }
 
   return (
     <div>
